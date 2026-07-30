@@ -1,0 +1,26 @@
+{
+  "name": "poyrazavsever-instagram-carousel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node --import tsx src/generate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "verify": "node --import tsx src/verify.ts",
+    "telegram": "node --import tsx src/send-telegram.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "react": "^19.1.1",
+    "satori": "^0.18.3",
+    "sharp": "^0.35.3",
+    "zod": "^4.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "@types/react": "^19.1.9",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

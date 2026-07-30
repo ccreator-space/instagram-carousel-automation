@@ -1,0 +1,61 @@
+{
+  "slug": "yapay-zeka-ile-zaman-kazan",
+  "topic": "Yapay zekâ ile iş gününde zaman kazanmak",
+  "brand": {
+    "username": "poyrazavsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Daha akıllı çalış",
+    "title": "Yapay zekâyla iş gününü",
+    "highlight": "hafiflet",
+    "subtitle": "Daha fazla araç değil, doğru yerlere kurulmuş küçük sistemler gerekiyor.",
+    "pose": "telefonaBakma",
+    "accentIcon": "clock"
+  },
+  "slides": [
+    {
+      "kicker": "Birinci adım",
+      "title": "Önce işi değil, tekrarı seç",
+      "body": "Her gün tekrar ettiğin küçük işleri bir hafta boyunca not al. Benzer e-postalar, toplantı özetleri ve veri düzenleme gibi işler otomasyon için en iyi başlangıç noktalarıdır.",
+      "highlight": "En sık tekrarlanan iş, ilk otomasyon adayındır.",
+      "pexelsQuery": "organized desk daily work planning"
+    },
+    {
+      "kicker": "Hızlı başlangıç",
+      "title": "Boş sayfayı yapay zekâya ver",
+      "body": "İlk taslağı kusursuz yazmaya çalışma. Amacı, hedef kitleyi ve ana fikri söyle; yapay zekâdan kaba bir başlangıç iste. Son dokunuşu sen yaptığında hem hız hem de kişilik korunur.",
+      "highlight": "Taslağı hızlandır, son kararı devretme.",
+      "pexelsQuery": "creative writing laptop workspace"
+    },
+    {
+      "kicker": "Toplantılar",
+      "title": "Konuşmayı çıktıya dönüştür",
+      "body": "Toplantı notlarını yalnızca özetletmek yerine kararlar, sorumlular ve tarihler halinde düzenlet. Böylece görüşme bittiğinde elinde okunacak bir metin değil, uygulanacak bir plan olur.",
+      "highlight": "Özet değil; karar, sorumlu ve tarih iste.",
+      "pexelsQuery": "business team meeting collaboration"
+    },
+    {
+      "kicker": "Kalıcı sistem",
+      "title": "Her seferinde yeniden anlatma",
+      "body": "İyi çalışan komutlarını şablon olarak sakla. Ton, hedef, çıktı biçimi ve örnek bölümler sabit kalsın. Sonraki kullanımda yalnızca değişen bilgileri girerek aynı kaliteyi daha hızlı yakalarsın.",
+      "highlight": "İyi bir komut, tekrar kullanılabilir bir iş akışıdır.",
+      "pexelsQuery": "workflow process notes office"
+    },
+    {
+      "kicker": "Son kontrol",
+      "title": "Kontrolü her zaman sende tut",
+      "body": "Yapay zekânın ürettiği tarihleri, rakamları ve kesin ifadeleri doğrula. Müşteri verisi gibi hassas bilgileri paylaşma. Hız kazanırken sorumluluğun hâlâ sende olduğunu unutma.",
+      "highlight": "Hız otomatik olabilir; güven ve sorumluluk olamaz.",
+      "pexelsQuery": "professional reviewing document computer"
+    }
+  ],
+  "cta": {
+    "eyebrow": "Sıra sende",
+    "title": "Bugün tek bir tekrarlı işi seç",
+    "body": "Bu gönderiyi kaydet ve yarın aynı işi yaparken küçük bir yapay zekâ şablonu kurmayı dene.",
+    "buttonLabel": "Kaydet ve uygulamaya başla"
+  },
+  "caption": "Yapay zekâ kullanırken en büyük zaman kaybı, her yeni araç çıktığında bütün çalışma düzenini değiştirmeye çalışmak oluyor.\n\nBence daha iyi başlangıç, gün içinde tekrar tekrar yaptığımız küçük işleri fark etmek. Aynı e-postayı yazmak, toplantıdan görev çıkarmak veya boş bir sayfaya ilk cümleyi koymak gibi. Bunlardan yalnızca birini iyi bir şablona dönüştürmek bile iş gününü gözle görülür şekilde rahatlatabilir.\n\nBen önce en sık tekrarlanan işi seçiyor, ilk taslağı yapay zekâya bırakıyor ve son kontrolü kendim yapıyorum. Böylece hız kazanırken ortaya çıkan iş hâlâ bana ait hissettiriyor.\n\nSenin gün içinde tekrar etmekten en çok yorulduğun iş hangisi?"
+}
