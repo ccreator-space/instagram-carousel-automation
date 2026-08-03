@@ -1,0 +1,44 @@
+{
+  "slug": "full-stack-yol-haritasi-2026",
+  "topic": "2026'da Yeni Başlayanlar İçin Full-Stack Yol Haritası",
+  "brand": {
+    "username": "poyrazavsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "2026 yol haritası",
+    "title": "Nereden başlayacağını bilmeyenler için",
+    "highlight": "modern rota",
+    "subtitle": "Full-stack öğrenirken araç değil, doğru sıra kazandırır.",
+    "pose": "yukariGosterme",
+    "accentIcon": "chart"
+  },
+  "slides": [
+    {
+      "kicker": "Temeller",
+      "title": "Önce web'in çalışma mantığını öğren",
+      "body": "HTML ile anlamlı sayfa yapısını, CSS ile responsive düzeni, modern JavaScript ile veri ve etkileşim yönetimini öğren. Tarayıcı geliştirici araçlarını ve Git'i günlük akışına ekle. Framework'e geçmeden önce küçük bir projeyi yalnızca bu temellerle tamamla.",
+      "pexelsQuery": "web development html css javascript code"
+    },
+    {
+      "kicker": "Frontend",
+      "title": "React ile düşün, Next.js ile ürün çıkar",
+      "body": "React'te component, state, form ve veri akışı mantığını kavra. Ardından Next.js ile routing, server ve client component ayrımını, veri çekmeyi ve yayınlamayı öğren. Her kütüphaneyi ezberlemek yerine çalışan bir arayüzü uçtan uca tamamlamaya odaklan.",
+      "pexelsQuery": "frontend developer react coding laptop"
+    },
+    {
+      "kicker": "Backend ve veritabanı",
+      "title": "Hızlı başla, sonra temeli derinleştir",
+      "body": "İlk projende Supabase ile veritabanı, kimlik doğrulama ve dosya depolamayı hızlıca ayağa kaldır. Sonra SQL, API tasarımı ve yetkilendirme mantığını öğren. Daha büyük sistemlere geçerken C# ve .NET gibi güçlü bir backend ekosistemiyle bilgini derinleştir.",
+      "pexelsQuery": "backend database software developer office"
+    }
+  ],
+  "cta": {
+    "eyebrow": "Sıra sende",
+    "title": "Sen bu haritanın neresindesin?",
+    "body": "Şu an öğrendiğin konuyu yorumlarda paylaş. Bir sonraki adımını birlikte netleştirelim.",
+    "buttonLabel": "Yorumlarda paylaş"
+  },
+  "caption": "Full-stack öğrenmeye başlarken en zor şey kaynak bulmak değil, hangi sırayla ilerleyeceğine karar vermek. Her hafta başka bir teknolojiye geçince çok şey izlemiş ama tek başına ürün çıkaramamış oluyorsun.\n\nBen olsam önce HTML, CSS ve modern JavaScript ile küçük bir proje tamamlardım. Sonra React ve Next.js ile aynı fikri daha düzenli bir yapıya taşırdım. Backend tarafında ilk ürünü hızlıca görmek için Supabase kullanır, temel mantık oturduğunda SQL, API tasarımı ve C# ile .NET tarafını derinleştirirdim.\n\nAmaç listedeki bütün araçları bitirmek değil. Her aşamada çalışan, yayınlanmış küçük bir ürün bırakmak.\n\nSen şu anda bu yol haritasının hangi bölümündesin?"
+}

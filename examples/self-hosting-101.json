@@ -1,0 +1,44 @@
+{
+  "slug": "self-hosting-101",
+  "topic": "Kendi Sunucunu Neden Yönetmelisin? Self-Hosting 101",
+  "brand": {
+    "username": "poyrazavsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Self-Hosting 101",
+    "title": "Şirketlere verilerini emanet etmeyi",
+    "highlight": "bırakmanın vakti gelmedi mi?",
+    "subtitle": "Self-hosting ile kontrolü yeniden eline al.",
+    "pose": "soluGosterme",
+    "accentIcon": "target"
+  },
+  "slides": [
+    {
+      "kicker": "Dijital bağımsızlık",
+      "title": "Self-hosting tam olarak nedir?",
+      "body": "Kullandığın uygulama ve servisleri başka bir şirketin altyapısı yerine kendi kontrolündeki sunucuda çalıştırmaktır. Dosyaların, erişim kuralların, yedeklerin ve güncellemelerin sorumluluğu sende olur. Dijital bağımsızlık, yalnızca veriye sahip olmak değil; sistemin nasıl çalıştığını da bilmektir.",
+      "pexelsQuery": "data center server racks technology"
+    },
+    {
+      "kicker": "Neden yapmalısın",
+      "title": "Maliyet ve gizlilik yalnızca başlangıç",
+      "body": "Doğru ölçekte self-hosting maliyetlerini daha öngörülebilir kılabilir ve verinin nerede tutulduğunu bilmeni sağlar. Asıl kazanım ise öğrenme sürecidir: Linux, ağ, güvenlik, yedekleme ve dağıtım kavramlarını gerçek bir sistem üzerinde deneyimlersin.",
+      "pexelsQuery": "cybersecurity privacy developer computer"
+    },
+    {
+      "kicker": "İlk adım",
+      "title": "Küçük bir VPS ile başla",
+      "body": "Pahalı donanım almana gerek yok. Başlangıç seviyesinde bir VPS kirala, güncel bir Ubuntu LTS kur ve SSH anahtarıyla bağlan. Güvenlik duvarını ayarladıktan sonra Docker ile küçük bir uygulama yayınla. İlk hedef kusursuz sistem değil, çalışan ve yedeklenebilir bir düzen kurmak olsun.",
+      "pexelsQuery": "developer terminal laptop cloud server"
+    }
+  ],
+  "cta": {
+    "eyebrow": "Birlikte kuralım",
+    "title": "Kendi sunucunu kurmaya hazır mısın?",
+    "body": "Adım adım kendi sunucunu kurma rehberi YouTube kanalımda. Bağlantıyı biyografimde bulabilirsin.",
+    "buttonLabel": "Rehberi YouTube'da izle"
+  },
+  "caption": "Kullandığımız birçok uygulama verilerimizi, erişimimizi ve bazen çalışma biçimimizi başka şirketlerin kararlarına bağlıyor. Self-hosting bu bağı tamamen koparmak zorunda olduğun anlamına gelmiyor. Kontrol etmek istediğin birkaç servisi kendi sunucunda çalıştırarak başlayabilirsin.\n\nBence en değerli tarafı yalnızca maliyet veya gizlilik değil. Bir VPS kurarken Linux, ağ, güvenlik, yedekleme ve uygulama dağıtımı gibi konuları gerçek bir problem üzerinden öğreniyorsun. Okuduğun kavramların neden önemli olduğunu sistem çalışmadığında çok daha net görüyorsun.\n\nKendi sunucunu kurmak istiyorsan hazırladığım adım adım rehber YouTube kanalımda. Bağlantı biyografimde."
+}
