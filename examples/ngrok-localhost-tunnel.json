@@ -1,0 +1,44 @@
+{
+  "slug": "ngrok-localhost-tunnel",
+  "topic": "Localhost'u Dünyaya Açmak: Ngrok Nedir?",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Localhost'tan internete",
+    "title": "Bilgisayarında çalışan projeyi",
+    "highlight": "nasıl dünyaya açarsın?",
+    "subtitle": "Telefonundan test et, müşterine anında göster.",
+    "pose": "telefonaBakma",
+    "accentIcon": "phone"
+  },
+  "slides": [
+    {
+      "kicker": "Ngrok nedir",
+      "title": "Localhost'a güvenli bir tünel açar",
+      "body": "Ngrok, bilgisayarındaki yerel porta dışarıdan erişilebilen bir HTTPS adresi bağlar. Modem ayarı yapmak, port yönlendirmek veya projeyi sunucuya dağıtmak gerekmez. Ancak bağlantının herkese açık olabileceğini unutma; hassas demolar için kimlik doğrulama ve erişim kuralları eklemelisin.",
+      "pexelsQuery": "network tunnel cloud connection technology"
+    },
+    {
+      "kicker": "Tek komut",
+      "title": "Localhost saniyeler içinde linke dönüşür",
+      "body": "Uygulaman 3000 portunda çalışıyorsa terminalde ngrok http 3000 komutunu kullan. Ngrok sana geçerli HTTPS sertifikasına sahip bir yönlendirme adresi verir. Bu linki telefonunda açabilir veya müşterine gönderebilirsin. Tünel, ngrok işlemi çalıştığı sürece aktif kalır.",
+      "pexelsQuery": "developer terminal command laptop phone"
+    },
+    {
+      "kicker": "Webhook testleri",
+      "title": "Dış servislerin localhost'a ulaşmasını sağlar",
+      "body": "Stripe, GitHub veya benzeri servisler webhook göndermek için herkese açık bir adres ister. Ngrok URL'ini webhook adresi olarak tanımladığında istekler doğrudan yerel uygulamana gelir. İstek gövdesini ve yanıtı inceleyebilir, hatalı çağrıları tekrar oynatabilirsin. Güvenlik için imzaları mutlaka doğrula.",
+      "pexelsQuery": "webhook api integration software developer"
+    }
+  ],
+  "cta": {
+    "eyebrow": "Sıra sende",
+    "title": "Bu aracı daha önce biliyor muydun?",
+    "body": "Çalışan prototipini ilk kiminle paylaşacağını yorumlarda anlat.",
+    "buttonLabel": "Yorumlarda paylaş"
+  },
+  "caption": "Bir projeyi geliştirirken bazen deploy etmek için henüz çok erkendir ama çalışan halini telefonda görmek, müşteriye göstermek veya bir webhook'u gerçek ortamda denemek gerekir. Ngrok tam bu aradaki boşluğu kapatıyor.\n\nUygulaman 3000 portunda çalışıyorsa ngrok http 3000 komutu sana dışarıdan erişilebilen bir HTTPS adresi verir. Böylece modem ayarıyla veya geçici bir sunucuyla uğraşmadan localhost'u paylaşabilirsin.\n\nBenim en faydalı bulduğum tarafı webhook testleri. Dış servislerin gönderdiği isteğin başlığını, gövdesini ve uygulamanın verdiği yanıtı görebilir; gerektiğinde aynı isteği yeniden oynatabilirsin. Hata ayıklama süresi ciddi şekilde kısalır.\n\nYine de bu adresi herkese açık bir kapı gibi düşünmek gerekiyor. Hassas bir demo paylaşıyorsan erişimi sınırla; webhook kullanıyorsan servis imzalarını mutlaka doğrula.\n\nNgrok'u daha önce kullandın mı? Çalışan projenin linkini ilk kiminle paylaşırdın?"
+}

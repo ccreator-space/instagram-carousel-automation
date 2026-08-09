@@ -33,14 +33,14 @@ export const carouselSchema = z.object({
   topic: z.string().min(3).max(140),
   brand: z
     .object({
-      username: z.string().min(2).max(32).default("poyrazavsever"),
+      username: z.string().min(2).max(32).default("poyraz_avsever"),
       displayName: z.string().min(2).max(42).default("Poyraz Avsever"),
       red: z
         .string()
         .regex(/^#[0-9a-fA-F]{6}$/)
         .default("#C9252D"),
     })
-    .default({ username: "poyrazavsever", displayName: "Poyraz Avsever", red: "#C9252D" }),
+    .default({ username: "poyraz_avsever", displayName: "Poyraz Avsever", red: "#C9252D" }),
   cover: z.object({
     eyebrow: z.string().min(2).max(32),
     title: z.string().min(4).max(72),

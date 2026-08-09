@@ -1,0 +1,44 @@
+{
+  "slug": "gitea-self-hosted-git",
+  "topic": "Kendi GitHub'ını Kur: Gitea Nedir?",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Self-hosted Git",
+    "title": "Kodlarını Microsoft'a vermek yerine",
+    "highlight": "kendi sunucunda sakla",
+    "subtitle": "Gitea ile Git altyapının kontrolünü eline al.",
+    "pose": "soluGosterme",
+    "accentIcon": "check"
+  },
+  "slides": [
+    {
+      "kicker": "Gitea nedir",
+      "title": "Kendi Git servisini çalıştır",
+      "body": "Gitea; Git depolarını, kod incelemelerini, issue'ları ve ekip çalışmalarını kendi sunucunda yönetmeni sağlayan açık kaynaklı bir platformdur. Hafif yapısı sayesinde küçük bir VPS'te bile hızlı çalışır. GitHub'a benzeyen sade arayüzüyle projelerini tek merkezde tutarsın.",
+      "pexelsQuery": "git repository software developer code"
+    },
+    {
+      "kicker": "Neden Gitea",
+      "title": "Ücretsizdir, kontrol tamamen sendedir",
+      "body": "Gitea MIT lisanslı ve ücretsizdir. Self-hosted kullanımda özel repo sayını bir servis paketinin kotası değil, kendi sunucunun kapasitesi belirler. Kullanıcıları, erişim izinlerini, veriyi ve yedekleme düzenini sen yönetirsin. Özellikle kişisel projeler ve küçük ekipler için güçlü bir seçenektir.",
+      "pexelsQuery": "private code cybersecurity developer laptop"
+    },
+    {
+      "kicker": "Hızlı kurulum",
+      "title": "Docker Compose ile ayağa kaldır",
+      "body": "Bir Compose dosyasına Gitea servisini, kalıcı veri alanını ve portları ekle. Ardından docker compose up -d komutunu çalıştır ve tarayıcıdan 3000 portundaki kurulum ekranını tamamla. İlk kurulum birkaç dakika sürer; alan adı, HTTPS ve düzenli yedekleme ise sonraki adımlarındır.",
+      "pexelsQuery": "devops developer server deployment terminal"
+    }
+  ],
+  "cta": {
+    "eyebrow": "Kontrol sende",
+    "title": "Kendi Git altyapını kurmayı dener misin?",
+    "body": "Küçük bir VPS ve Gitea ile başlayabilirsin. Denersen deneyimini yorumlarda paylaş.",
+    "buttonLabel": "Gitea'yı dene"
+  },
+  "caption": "Kodlarımızı GitHub'da tutmaya o kadar alıştık ki Git altyapısının da kendi sunucumuzda çalışabileceğini bazen unutuyoruz. Gitea bunu oldukça sade bir hale getiriyor.\n\nHafif, hızlı ve açık kaynaklı bir Git servisi. Repository, issue, kod inceleme ve ekip yönetimi gibi günlük ihtiyaçları tek yerde sunuyor. Üstelik self-hosted kullandığında özel repo sayını bir abonelik paketi değil, sunucunun kapasitesi belirliyor.\n\nDocker Compose ile birkaç dakika içinde ayağa kaldırabilirsin. Asıl iş bundan sonra başlıyor: alan adı, HTTPS, erişim izinleri ve düzenli yedekleme. Bunlar hem altyapını güçlendiriyor hem de sana gerçek bir sistem yönetimi deneyimi kazandırıyor.\n\nHer proje için GitHub'dan vazgeçmek zorunda değilsin. Ama kişisel projelerini veya küçük ekibini kendi kontrolündeki bir ortamda yönetmek istiyorsan Gitea güzel bir başlangıç.\n\nKendi Git altyapını kurmayı dener miydin?"
+}

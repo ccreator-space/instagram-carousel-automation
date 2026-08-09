@@ -204,9 +204,6 @@ function ContentPage({
       <div style={{ position: "absolute", left: 72, right: 72, top: 748, height: 478, display: "flex", borderRadius: 34, overflow: "hidden", background: `${manifest.brand.red}12`, boxShadow: "0 18px 52px rgba(48,31,24,.12)" }}>
         {photo ? <img src={photo.localPath} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <FallbackVisual brand={manifest.brand} icon={manifest.cover.accentIcon} />}
       </div>
-      <div style={{ position: "absolute", left: 72, bottom: 53, display: "flex", fontSize: 18, fontWeight: 700, letterSpacing: 0.2, color: palette.muted }}>
-        {photo ? `Pexels · ${photo.photographer}` : "Markalı yedek görsel"}
-      </div>
       <div style={{ position: "absolute", right: 72, bottom: 48, display: "flex", alignItems: "baseline", color: manifest.brand.red }}>
         <span style={{ fontSize: 26, fontWeight: 900 }}>{String(pageNumber).padStart(2, "0")}</span>
         <span style={{ marginLeft: 6, fontSize: 18, fontWeight: 800, color: palette.muted }}>/ {String(total).padStart(2, "0")}</span>
