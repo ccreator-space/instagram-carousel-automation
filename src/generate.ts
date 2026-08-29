@@ -49,6 +49,10 @@ async function main(): Promise<void> {
   await fs.mkdir(outputDirectory, { recursive: true });
 
   for (const slide of manifest.slides) {
+    if (!slide.pexelsQuery) {
+      photos.push(undefined);
+      continue;
+    }
     if (options.offline) {
       photos.push(undefined);
       continue;

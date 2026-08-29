@@ -3,16 +3,15 @@ import path from "node:path";
 import React from "react";
 import satori, { type Font } from "satori";
 import sharp from "sharp";
-import { canvas, palette, posesDirectory, profileImagePath, projectRoot } from "./config.js";
+import { canvas, palette, profileImagePath, projectRoot } from "./config.js";
 import { fileToDataUri } from "./files.js";
-import type { CarouselManifest, ContentSlide, IconName, PoseName } from "./schema.js";
+import type { CarouselManifest, ContentSlide, IconName } from "./schema.js";
 import type { PhotoAsset } from "./pexels.js";
 
 type Brand = CarouselManifest["brand"];
 
 type SharedAssets = {
   profile: string;
-  pose: string;
   fonts: Font[];
 };
 
@@ -121,42 +120,32 @@ function Base({ brand, children }: { brand: Brand; children: React.ReactNode }) 
   );
 }
 
-function coverPhotoStyle(pose: PoseName): React.CSSProperties {
-  const pointsLeft = pose === "soluGosterme";
-  const pointsRight = pose === "sagiGosterme";
-  if (pointsLeft) return { left: 380, width: 790, height: 790 };
-  if (pointsRight) return { left: -90, width: 790, height: 790 };
-  if (pose === "yukariGosterme") return { left: 390, width: 770, height: 770 };
-  return { left: 350, width: 820, height: 820 };
-}
-
 function Cover({ manifest, assets }: { manifest: CarouselManifest; assets: SharedAssets }) {
   const { cover, brand } = manifest;
-  const copyOnRight = cover.pose === "sagiGosterme";
-  const copyLeft = copyOnRight ? 330 : 72;
-  const copyWidth = copyOnRight ? 678 : 760;
-  const photo = coverPhotoStyle(cover.pose);
+  const total = manifest.slides.length + 2;
 
   return (
     <Base brand={brand}>
       <Header profile={assets.profile} brand={brand} />
-      <div style={{ position: "absolute", top: 230, left: copyLeft, width: copyWidth, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <div style={{ fontSize: 76, lineHeight: 0.98, letterSpacing: -3.1, fontWeight: 900, color: palette.ink }}>
+      <div style={{ position: "absolute", top: 220, left: 72, width: 936, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+        <div style={{ fontSize: 82, lineHeight: 0.96, letterSpacing: -3.5, fontWeight: 900, color: palette.ink }}>
           {cover.title}
         </div>
-        <div style={{ marginTop: 8, fontSize: 78, lineHeight: 1.02, letterSpacing: -3.1, fontWeight: 900, color: brand.red }}>
+        <div style={{ marginTop: 9, fontSize: 84, lineHeight: 0.98, letterSpacing: -3.5, fontWeight: 900, color: brand.red }}>
           {cover.highlight}
         </div>
-        <div style={{ marginTop: 32, maxWidth: 700, fontSize: 35, lineHeight: 1.36, fontWeight: 600, color: palette.muted }}>
+        <div style={{ marginTop: 30, maxWidth: 820, fontSize: 34, lineHeight: 1.35, fontWeight: 600, color: palette.muted }}>
           {cover.subtitle}
         </div>
       </div>
-      <div style={{ position: "absolute", top: 675, ...photo, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-        <div style={{ position: "absolute", width: 650, height: 650, borderRadius: 325, background: `${brand.red}0D`, border: `2px solid ${brand.red}15` }} />
-        <img src={assets.pose} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "contain" }} />
-      </div>
-      <div style={{ position: "absolute", right: copyOnRight ? 480 : 70, bottom: 245, width: 126, height: 126, borderRadius: 32, display: "flex", alignItems: "center", justifyContent: "center", background: palette.paper, border: `2px solid ${brand.red}1F`, boxShadow: "0 18px 45px rgba(48,31,24,.12)", transform: "rotate(6deg)" }}>
-        <TopicIcon name={cover.accentIcon} color={brand.red} />
+      <div style={{ position: "absolute", left: 72, right: 72, top: 720, height: 470, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ position: "absolute", left: 70, top: 92, padding: "14px 22px", borderRadius: 999, background: palette.paper, border: `2px solid ${brand.red}1C`, fontSize: 22, fontWeight: 900, color: palette.ink, transform: "rotate(-6deg)", boxShadow: "0 12px 30px rgba(48,31,24,.08)" }}>NET ANLATIM</div>
+        <div style={{ position: "absolute", right: 54, bottom: 80, padding: "14px 22px", borderRadius: 999, display: "flex", background: brand.red, color: "#FFFFFF", fontSize: 22, fontWeight: 900, transform: "rotate(5deg)", boxShadow: `0 14px 32px ${brand.red}35` }}>{String(total).padStart(2, "0")} SAYFA</div>
+        <div style={{ width: 390, height: 390, borderRadius: 195, display: "flex", alignItems: "center", justifyContent: "center", background: `${brand.red}0B`, border: `3px dashed ${brand.red}2A` }}>
+          <div style={{ width: 230, height: 230, borderRadius: 62, display: "flex", alignItems: "center", justifyContent: "center", background: palette.paper, border: `3px solid ${brand.red}22`, boxShadow: "0 24px 70px rgba(48,31,24,.14)", transform: "rotate(4deg) scale(1.35)" }}>
+            <TopicIcon name={cover.accentIcon} color={brand.red} />
+          </div>
+        </div>
       </div>
       <div style={{ position: "absolute", left: 72, bottom: 58, fontSize: 20, fontWeight: 800, letterSpacing: 1.4, color: `${palette.ink}88` }}>
         KAYDIR VE DEVAM ET
@@ -176,34 +165,191 @@ function FallbackVisual({ brand, icon }: { brand: Brand; icon: IconName }) {
   );
 }
 
+function SlideHeading({ slide, large = false }: { slide: ContentSlide; large?: boolean }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      {slide.title ? <div style={{ maxWidth: 936, fontSize: large ? 74 : 56, lineHeight: 1.03, letterSpacing: large ? -3 : -2, fontWeight: 900, color: palette.ink }}>{slide.title}</div> : null}
+      {slide.highlight ? <div style={{ marginTop: 10, maxWidth: 936, fontSize: large ? 70 : 48, lineHeight: 1.05, letterSpacing: -2, fontWeight: 900, color: "#C9252D" }}>{slide.highlight}</div> : null}
+      {slide.body ? <div style={{ marginTop: 24, maxWidth: 936, fontSize: large ? 36 : 31, lineHeight: 1.38, fontWeight: 600, color: palette.muted }}>{slide.body}</div> : null}
+    </div>
+  );
+}
+
+function PhotoLayout({ slide, visual, brand, icon }: { slide: ContentSlide; visual?: string; brand: Brand; icon: IconName }) {
+  return (
+    <div style={{ position: "absolute", top: 0, left: 0, width: 1080, height: 1350, display: "flex" }}>
+      <div style={{ position: "absolute", top: 218, left: 72, width: 936, display: "flex" }}><SlideHeading slide={slide} /></div>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 748, height: 478, display: "flex", borderRadius: 34, overflow: "hidden", background: `${brand.red}12`, boxShadow: "0 18px 52px rgba(48,31,24,.12)" }}>
+        {visual ? <img src={visual} style={{ width: "100%", height: "100%", objectFit: slide.assetFit }} /> : <FallbackVisual brand={brand} icon={icon} />}
+      </div>
+    </div>
+  );
+}
+
+function VisualLayout({ slide, visual, brand, icon }: { slide: ContentSlide; visual?: string; brand: Brand; icon: IconName }) {
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 190, bottom: 100, display: "flex", borderRadius: 38, overflow: "hidden", background: palette.paper, boxShadow: "0 22px 65px rgba(48,31,24,.14)" }}>
+      {visual ? <img src={visual} style={{ width: "100%", height: "100%", objectFit: slide.assetFit }} /> : <FallbackVisual brand={brand} icon={icon} />}
+      {slide.title || slide.body ? <div style={{ position: "absolute", left: 34, right: 34, bottom: 34, padding: "28px 32px", borderRadius: 26, display: "flex", flexDirection: "column", background: "rgba(255,253,252,.94)" }}><SlideHeading slide={slide} /></div> : null}
+    </div>
+  );
+}
+
+function StatementLayout({ slide, brand, icon }: { slide: ContentSlide; brand: Brand; icon: IconName }) {
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 215, bottom: 120, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <div style={{ width: 138, height: 138, marginBottom: 48, borderRadius: 38, display: "flex", alignItems: "center", justifyContent: "center", background: palette.paper, border: `2px solid ${brand.red}24`, boxShadow: "0 18px 48px rgba(48,31,24,.10)", transform: "rotate(-5deg)" }}><TopicIcon name={icon} color={brand.red} /></div>
+      <SlideHeading slide={slide} large />
+    </div>
+  );
+}
+
+function CardsLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const items = slide.items ?? [];
+  const cardWidth = items.length <= 3 ? 936 : 452;
+  const cardHeight = items.length <= 3 ? 190 : items.length <= 4 ? 255 : 220;
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 100, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 38, display: "flex", flexWrap: "wrap", gap: 24 }}>
+        {items.map((item, index) => <div key={index} style={{ width: cardWidth, minHeight: cardHeight, padding: "28px 30px", borderRadius: 28, display: "flex", flexDirection: "column", justifyContent: "center", background: item.accent ? brand.red : palette.paper, color: item.accent ? "#FFFFFF" : palette.ink, border: `2px solid ${item.accent ? brand.red : `${brand.red}14`}`, boxShadow: "0 14px 38px rgba(48,31,24,.08)" }}>
+          <div style={{ fontSize: 22, fontWeight: 900, color: item.accent ? "rgba(255,255,255,.72)" : brand.red }}>{item.value ?? String(index + 1).padStart(2, "0")}</div>
+          <div style={{ marginTop: 7, fontSize: 32, lineHeight: 1.08, fontWeight: 900 }}>{item.title}</div>
+          {item.body ? <div style={{ marginTop: 10, fontSize: 24, lineHeight: 1.32, fontWeight: 600, color: item.accent ? "rgba(255,255,255,.86)" : palette.muted }}>{item.body}</div> : null}
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
+function ComparisonLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 108, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 46, display: "flex", gap: 26 }}>
+        {items.map((item, index) => <div key={index} style={{ width: 455, minHeight: 560, padding: "38px 34px", borderRadius: 34, display: "flex", flexDirection: "column", background: item.accent || index === 1 ? brand.red : palette.paper, color: item.accent || index === 1 ? "#FFFFFF" : palette.ink, border: `2px solid ${brand.red}18`, boxShadow: "0 18px 48px rgba(48,31,24,.10)" }}>
+          <div style={{ fontSize: 24, fontWeight: 900, opacity: .72 }}>{item.value ?? (index === 0 ? "YAPMA" : "BUNU YAP")}</div>
+          <div style={{ marginTop: 24, fontSize: 42, lineHeight: 1.05, fontWeight: 900 }}>{item.title}</div>
+          {item.body ? <div style={{ marginTop: 28, fontSize: 28, lineHeight: 1.38, fontWeight: 600, opacity: .86 }}>{item.body}</div> : null}
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
+function StepsLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 102, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 18 }}>
+        {items.map((item, index) => <div key={index} style={{ minHeight: 132, padding: "22px 28px", borderRadius: 26, display: "flex", alignItems: "center", background: palette.paper, border: `2px solid ${brand.red}13` }}>
+          <div style={{ width: 76, height: 76, flexShrink: 0, borderRadius: 24, display: "flex", alignItems: "center", justifyContent: "center", background: index === 0 || item.accent ? brand.red : `${brand.red}10`, color: index === 0 || item.accent ? "#FFFFFF" : brand.red, fontSize: 28, fontWeight: 900 }}>{item.value ?? index + 1}</div>
+          <div style={{ marginLeft: 24, display: "flex", flexDirection: "column" }}><div style={{ fontSize: 31, fontWeight: 900 }}>{item.title}</div>{item.body ? <div style={{ marginTop: 5, fontSize: 23, lineHeight: 1.3, fontWeight: 600, color: palette.muted }}>{item.body}</div> : null}</div>
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
+function StatsLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 100, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 44, display: "flex", flexWrap: "wrap", gap: 24 }}>
+        {items.map((item, index) => <div key={index} style={{ width: 452, minHeight: 255, padding: "30px", borderRadius: 30, display: "flex", flexDirection: "column", justifyContent: "center", background: index === 0 || item.accent ? brand.red : palette.paper, color: index === 0 || item.accent ? "#FFFFFF" : palette.ink, boxShadow: "0 16px 42px rgba(48,31,24,.09)" }}>
+          <div style={{ fontSize: 58, lineHeight: 1, letterSpacing: -2, fontWeight: 900 }}>{item.value}</div><div style={{ marginTop: 17, fontSize: 30, fontWeight: 900 }}>{item.title}</div>{item.body ? <div style={{ marginTop: 8, fontSize: 22, lineHeight: 1.3, fontWeight: 600, opacity: .78 }}>{item.body}</div> : null}
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
+function ChartLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 100, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 44, padding: "34px", display: "flex", flexDirection: "column", gap: 28, borderRadius: 32, background: palette.paper, border: `2px solid ${brand.red}14`, boxShadow: "0 16px 42px rgba(48,31,24,.08)" }}>
+        {items.map((item, index) => {
+          const amount = item.amount ?? Math.max(18, 100 - index * 14);
+          return <div key={index} style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><div style={{ fontSize: 28, fontWeight: 900, color: palette.ink }}>{item.title}</div><div style={{ fontSize: 25, fontWeight: 900, color: brand.red }}>{item.value ?? `${amount}%`}</div></div>
+            <div style={{ marginTop: 12, width: "100%", height: 28, display: "flex", borderRadius: 14, overflow: "hidden", background: `${brand.red}0C` }}><div style={{ width: `${amount}%`, height: 28, borderRadius: 14, background: item.accent || index === 0 ? brand.red : `${brand.red}9A` }} /></div>
+            {item.body ? <div style={{ marginTop: 8, fontSize: 21, fontWeight: 600, color: palette.muted }}>{item.body}</div> : null}
+          </div>;
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TableLayout({ slide, brand }: { slide: ContentSlide; brand: Brand }) {
+  const headers = slide.tableHeaders ?? ["Kavram", "Karşılığı", "Not"];
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 100, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 42, display: "flex", flexDirection: "column", borderRadius: 30, overflow: "hidden", border: `2px solid ${brand.red}16`, background: palette.paper }}>
+        <div style={{ height: 82, padding: "0 26px", display: "flex", alignItems: "center", background: brand.red, color: "#FFFFFF" }}>{headers.map((header, index) => <div key={index} style={{ width: index === 0 ? "32%" : "34%", fontSize: 23, fontWeight: 900 }}>{header}</div>)}</div>
+        {items.map((item, index) => <div key={index} style={{ minHeight: 116, padding: "19px 26px", display: "flex", alignItems: "center", borderTop: index ? `2px solid ${palette.line}` : "none", background: index % 2 ? `${brand.red}05` : palette.paper }}>
+          <div style={{ width: "32%", fontSize: 27, fontWeight: 900, color: palette.ink }}>{item.title}</div><div style={{ width: "34%", fontSize: 25, fontWeight: 800, color: brand.red }}>{item.value}</div><div style={{ width: "34%", fontSize: 22, lineHeight: 1.25, fontWeight: 600, color: palette.muted }}>{item.body}</div>
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
+function DiagramLayout({ slide, brand, icon }: { slide: ContentSlide; brand: Brand; icon: IconName }) {
+  const items = slide.items ?? [];
+  return (
+    <div style={{ position: "absolute", left: 72, right: 72, top: 205, bottom: 100, display: "flex", flexDirection: "column" }}>
+      <SlideHeading slide={slide} />
+      <div style={{ marginTop: 42, height: 650, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ position: "absolute", width: 250, height: 250, borderRadius: 125, display: "flex", alignItems: "center", justifyContent: "center", background: brand.red, boxShadow: `0 22px 55px ${brand.red}30`, transform: "scale(1.18)" }}><TopicIcon name={icon} color="#FFFFFF" /></div>
+        <div style={{ width: 936, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignContent: "space-between", rowGap: 190 }}>
+          {items.slice(0, 4).map((item, index) => <div key={index} style={{ width: 330, minHeight: 150, padding: "24px", borderRadius: 26, display: "flex", flexDirection: "column", justifyContent: "center", background: palette.paper, border: `2px solid ${brand.red}18`, boxShadow: "0 14px 36px rgba(48,31,24,.08)" }}><div style={{ fontSize: 28, fontWeight: 900, color: palette.ink }}>{item.title}</div>{item.body ? <div style={{ marginTop: 8, fontSize: 21, lineHeight: 1.28, fontWeight: 600, color: palette.muted }}>{item.body}</div> : null}</div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ContentPage({
   slide,
   photo,
+  localVisual,
   manifest,
   profile,
   pageNumber,
 }: {
   slide: ContentSlide;
   photo?: PhotoAsset;
+  localVisual?: string;
   manifest: CarouselManifest;
   profile: string;
   pageNumber: number;
 }) {
   const total = manifest.slides.length + 2;
+  const visual = localVisual ?? photo?.localPath;
+  const layouts: Record<ContentSlide["layout"], React.ReactNode> = {
+    photo: <PhotoLayout slide={slide} visual={visual} brand={manifest.brand} icon={manifest.cover.accentIcon} />,
+    visual: <VisualLayout slide={slide} visual={visual} brand={manifest.brand} icon={manifest.cover.accentIcon} />,
+    statement: <StatementLayout slide={slide} brand={manifest.brand} icon={manifest.cover.accentIcon} />,
+    cards: <CardsLayout slide={slide} brand={manifest.brand} />,
+    comparison: <ComparisonLayout slide={slide} brand={manifest.brand} />,
+    steps: <StepsLayout slide={slide} brand={manifest.brand} />,
+    stats: <StatsLayout slide={slide} brand={manifest.brand} />,
+    chart: <ChartLayout slide={slide} brand={manifest.brand} />,
+    table: <TableLayout slide={slide} brand={manifest.brand} />,
+    diagram: <DiagramLayout slide={slide} brand={manifest.brand} icon={manifest.cover.accentIcon} />,
+  };
   return (
     <Base brand={manifest.brand}>
+      {layouts[slide.layout]}
       <Header profile={profile} brand={manifest.brand} />
-      <div style={{ position: "absolute", top: 218, left: 72, right: 72, display: "flex", flexDirection: "column" }}>
-        <div style={{ maxWidth: 936, fontSize: 58, lineHeight: 1.04, letterSpacing: -2.1, fontWeight: 900, color: palette.ink }}>
-          {slide.title}
-        </div>
-        <div style={{ marginTop: 28, maxWidth: 936, fontSize: 35, lineHeight: 1.4, fontWeight: 600, color: palette.muted }}>
-          {slide.body}
-        </div>
-      </div>
-      <div style={{ position: "absolute", left: 72, right: 72, top: 748, height: 478, display: "flex", borderRadius: 34, overflow: "hidden", background: `${manifest.brand.red}12`, boxShadow: "0 18px 52px rgba(48,31,24,.12)" }}>
-        {photo ? <img src={photo.localPath} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <FallbackVisual brand={manifest.brand} icon={manifest.cover.accentIcon} />}
-      </div>
       <div style={{ position: "absolute", right: 72, bottom: 48, display: "flex", alignItems: "baseline", color: manifest.brand.red }}>
         <span style={{ fontSize: 26, fontWeight: 900 }}>{String(pageNumber).padStart(2, "0")}</span>
         <span style={{ marginLeft: 6, fontSize: 18, fontWeight: 800, color: palette.muted }}>/ {String(total).padStart(2, "0")}</span>
@@ -238,6 +384,16 @@ async function svgToPng(node: React.ReactNode, fonts: Font[], destination: strin
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9, adaptiveFiltering: true }).toFile(destination);
 }
 
+async function loadLocalVisual(assetPath?: string): Promise<string | undefined> {
+  if (!assetPath) return undefined;
+  const resolved = path.resolve(projectRoot, assetPath);
+  const relative = path.relative(projectRoot, resolved);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+    throw new Error(`Slide asset must stay inside the project: ${assetPath}`);
+  }
+  return fileToDataUri(resolved);
+}
+
 export async function renderCarousel(
   manifest: CarouselManifest,
   photos: Array<PhotoAsset | undefined>,
@@ -246,9 +402,7 @@ export async function renderCarousel(
   await fs.mkdir(outputDirectory, { recursive: true });
   const fonts = await loadFonts();
   const profile = await fileToDataUri(profileImagePath);
-  const posePath = path.join(posesDirectory, `${manifest.cover.pose}.png`);
-  const pose = await fileToDataUri(posePath);
-  const assets: SharedAssets = { profile, pose, fonts };
+  const assets: SharedAssets = { profile, fonts };
   const slidePaths: string[] = [];
 
   const coverPath = path.join(outputDirectory, "1.png");
@@ -258,11 +412,13 @@ export async function renderCarousel(
   for (let index = 0; index < manifest.slides.length; index += 1) {
     const photo = photos[index];
     const normalizedPhoto = photo ? { ...photo, localPath: await fileToDataUri(photo.localPath) } : undefined;
+    const localVisual = await loadLocalVisual(manifest.slides[index].assetPath);
     const destination = path.join(outputDirectory, `${index + 2}.png`);
     await svgToPng(
       <ContentPage
         slide={manifest.slides[index]}
         photo={normalizedPhoto}
+        localVisual={localVisual}
         manifest={manifest}
         profile={profile}
         pageNumber={index + 2}

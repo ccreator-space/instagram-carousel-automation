@@ -1,6 +1,6 @@
 # Instagram Carousel Generator
 
-Konuya göre hazırlanan yapılandırılmış içerikten, `1080x1350` boyutunda numaralı Instagram carousel görselleri üretir. Kapak için yön ve ifadeye uygun poz, ara sayfalarda Pexels görselleri, son sayfada profil fotoğrafı ve CTA kullanılır.
+Konuya göre hazırlanan yapılandırılmış içerikten, `1080x1350` boyutunda numaralı Instagram carousel görselleri üretir. Header, güçlü tipografik kapak ve CTA sayfası marka bütünlüğünü korur; ara sayfalar içeriğe göre fotoğraf, yerel görsel, karşılaştırma, kart, süreç, metrik, tablo veya diyagram düzenine geçebilir.
 
 ## Kurulum
 
@@ -9,7 +9,7 @@ npm install
 cp .env.example .env
 ```
 
-`.env` içinde `PEXELS_API_KEY` tanımlanmalıdır. Telegram gönderimi kullanılacaksa `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` de eklenir.
+Pexels görseli kullanılacaksa `.env` içinde `PEXELS_API_KEY` tanımlanmalıdır. Tamamen grafik tabanlı veya yerel asset kullanan carousel'ler anahtar olmadan da üretilebilir. Telegram gönderimi kullanılacaksa `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` de eklenir.
 
 ## Carousel üretme
 
@@ -17,7 +17,7 @@ cp .env.example .env
 npm run generate -- --input examples/ai-time.json
 ```
 
-Pexels kullanmadan yalnızca şablonu kontrol etmek için:
+Pexels kullanmadan şablonu kontrol etmek için:
 
 ```bash
 npm run generate -- --input examples/ai-time.json --offline
@@ -41,6 +41,45 @@ npm run generate -- --input examples/ai-time.json --offline
 5. Numaralı PNG dosyaları ve `caption.txt` teslim edilir.
 
 İçerik manifestindeki başlık ve metin sınırları, slayt üzerinde taşma oluşmasını engellemek için şema düzeyinde doğrulanır.
+
+## Esnek ara sayfalar
+
+Her ara sayfada `layout` alanı seçilebilir:
+
+- `photo`: Başlık, metin ve Pexels ya da yerel görsel.
+- `visual`: Tam sayfaya yakın tek görsel; başlık ve metin isteğe bağlıdır.
+- `statement`: Büyük tipografili tek fikir.
+- `cards`: İki ila altı bilgi kartı.
+- `comparison`: İki sütunlu karşılaştırma; tam iki `items` kaydı ister.
+- `steps`: Numaralı süreç veya kontrol listesi.
+- `stats`: Büyük değerlerden oluşan metrik kartları.
+- `chart`: Kullanıcının ilettiği sayısal verilerden yatay bar grafik; her öğede `amount` değeri 0–100 arasındadır.
+- `table`: İki veya üç kolonlu tablo.
+- `diagram`: Merkez ve çevresindeki dört bileşenden oluşan ilişki görseli.
+
+`pexelsQuery` yalnızca stok fotoğraf gerektiğinde yazılır. Kullanıcının gönderdiği logo, ekran görüntüsü veya grafik gibi bir dosya için proje köküne göre `assetPath` verilir:
+
+```json
+{
+  "layout": "visual",
+  "assetPath": "assets/musteri-grafigi.png"
+}
+```
+
+Logo ve banner gibi tamamı görünmesi gereken görsellerde `"assetFit": "contain"`, alanı tamamen doldurması gereken fotoğraflarda varsayılan `"cover"` kullanılabilir.
+
+Karşılaştırma ve diğer yapılandırılmış sayfalar `items` kullanır:
+
+```json
+{
+  "layout": "comparison",
+  "title": "İki yaklaşım arasındaki fark",
+  "items": [
+    { "title": "Eski yöntem", "body": "Kısa açıklama", "value": "YAPMA" },
+    { "title": "Yeni yöntem", "body": "Kısa açıklama", "value": "BUNU YAP", "accent": true }
+  ]
+}
+```
 
 ## Telegram'a gönderme
 

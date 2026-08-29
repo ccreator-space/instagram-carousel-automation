@@ -33,3 +33,59 @@ test("overlong cover titles are rejected before rendering", () => {
   };
   assert.throws(() => parseManifest(invalid));
 });
+
+test("flexible comparison and visual slides are accepted", () => {
+  const input = {
+    slug: "flexible",
+    topic: "Esnek carousel",
+    cover: {
+      eyebrow: "Test",
+      title: "Esnek içerik sayfaları",
+      highlight: "aynı akışta",
+      subtitle: "Yeterince uzun bir alt başlık",
+      accentIcon: "chart"
+    },
+    slides: [
+      {
+        layout: "comparison",
+        title: "İki yaklaşımı karşılaştır",
+        items: [
+          { title: "Önce", body: "Eski yaklaşımın açıklaması" },
+          { title: "Sonra", body: "Yeni yaklaşımın açıklaması", accent: true }
+        ]
+      },
+      { layout: "visual", assetPath: "assets/pp.png" }
+    ],
+    cta: { eyebrow: "Son", title: "Başlık", body: "Yeterince uzun bir çağrı metni", buttonLabel: "Kaydet" },
+    caption: "x".repeat(100)
+  };
+  const manifest = parseManifest(input);
+  assert.equal(manifest.slides[0].layout, "comparison");
+  assert.equal(manifest.slides[1].layout, "visual");
+  assert.equal(manifest.cover.pose, undefined);
+});
+
+test("comparison slides reject more than two items", () => {
+  const input = {
+    slug: "invalid-comparison",
+    topic: "Geçersiz karşılaştırma",
+    cover: {
+      eyebrow: "Test",
+      title: "Geçersiz karşılaştırma",
+      highlight: "üç seçenek",
+      subtitle: "Yeterince uzun bir alt başlık",
+      accentIcon: "chart"
+    },
+    slides: [
+      {
+        layout: "comparison",
+        title: "Üçlü karşılaştırma",
+        items: [{ title: "A" }, { title: "B" }, { title: "C" }]
+      },
+      { layout: "visual", assetPath: "assets/pp.png" }
+    ],
+    cta: { eyebrow: "Son", title: "Başlık", body: "Yeterince uzun bir çağrı metni", buttonLabel: "Kaydet" },
+    caption: "x".repeat(100)
+  };
+  assert.throws(() => parseManifest(input));
+});

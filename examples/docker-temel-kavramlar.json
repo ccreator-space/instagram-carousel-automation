@@ -1,0 +1,78 @@
+{
+  "slug": "docker-image-container-volume-network",
+  "topic": "Docker Image, Container, Volume ve Network Farkı",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Docker temelleri",
+    "title": "Image, container, volume ve network",
+    "highlight": "aynı şey değil",
+    "subtitle": "Docker'ın dört temel parçasını tek bir akışta anlayalım.",
+    "accentIcon": "target"
+  },
+  "slides": [
+    {
+      "layout": "statement",
+      "kicker": "Image",
+      "title": "Image, uygulamanın değişmez paketidir",
+      "highlight": "Paketler ama çalışmaz.",
+      "body": "Kod, çalışma zamanı, kütüphaneler ve yapılandırma katmanlar halinde taşınır. Dockerfile'dan build edilir veya registry'den pull edilir. Aynı image her çalıştırmada aynı başlangıç ortamını sağlar."
+    },
+    {
+      "layout": "cards",
+      "kicker": "Container",
+      "title": "Container, image'ın çalışan örneğidir",
+      "body": "Aynı image'dan birden fazla bağımsız örnek başlatabilirsin.",
+      "items": [
+        { "title": "Çalışan süreç", "body": "Image içindeki varsayılan komutu yürütür.", "value": "RUN", "accent": true },
+        { "title": "İzole ortam", "body": "Dosya sistemi, süreç ağacı ve ağ alanı ayrıdır.", "value": "ISOLATE" },
+        { "title": "Geçici katman", "body": "Container silinirse yazılabilir katmanı da silinir.", "value": "EPHEMERAL" }
+      ]
+    },
+    {
+      "layout": "comparison",
+      "kicker": "Volume",
+      "title": "Volume, kalıcı veriyi container'dan ayırır",
+      "body": "Veritabanı ve kullanıcı dosyalarını geçici katmanda bırakma.",
+      "items": [
+        { "title": "Container katmanı", "body": "Çalışan örneğe bağlıdır; container silinince veri kaybolur.", "value": "GEÇİCİ" },
+        { "title": "Named volume", "body": "Container'dan bağımsız yaşar ve yeni örneğe yeniden bağlanabilir.", "value": "KALICI", "accent": true }
+      ]
+    },
+    {
+      "layout": "diagram",
+      "kicker": "Network",
+      "title": "Network, servislerin konuşma yoludur",
+      "body": "Aynı özel ağdaki servisler birbirini container adıyla bulur.",
+      "items": [
+        { "title": "Frontend", "body": "Kullanıcıya açılan arayüz" },
+        { "title": "API", "body": "İstekleri işler" },
+        { "title": "Database", "body": "Yalnızca iç ağdan erişilir" },
+        { "title": "Published port", "body": "Gerekli servisi dışarı açar" }
+      ]
+    },
+    {
+      "layout": "table",
+      "kicker": "Büyük resim",
+      "title": "Dört kavram, dört ayrı görev",
+      "body": "Compose bu parçalar arasındaki ilişkiyi tek dosyada tanımlar.",
+      "tableHeaders": ["Kavram", "Görevi", "Akılda tut"],
+      "items": [
+        { "title": "Image", "value": "Paket", "body": "Değişmez başlangıç şablonu" },
+        { "title": "Container", "value": "Çalıştır", "body": "Image'ın çalışan örneği" },
+        { "title": "Volume", "value": "Koru", "body": "Kalıcı veri alanı" },
+        { "title": "Network", "value": "Bağla", "body": "Servislerin iletişim yolu" }
+      ]
+    }
+  ],
+  "cta": {
+    "eyebrow": "Kısa özet",
+    "title": "Paketle, çalıştır, veriyi koru ve bağla",
+    "body": "Image paket, container çalışan süreç, volume kalıcı alan, network ise iletişim yoludur.",
+    "buttonLabel": "Kaydet ve tekrar bak"
+  },
+  "caption": "Docker öğrenirken image, container, volume ve network kavramları ilk başta birbirine karışabiliyor. Aslında her birinin görevi oldukça net.\n\nImage, uygulamanın çalışması için gereken dosyaları ve bağımlılıkları taşıyan değişmez pakettir. Container ise bu image'ın çalışan örneğidir. Aynı image'dan birden fazla bağımsız container başlatabilirsin.\n\nContainer'ın yazılabilir katmanı kalıcı veri için doğru yer değildir. Container silindiğinde bu veri de kaybolabilir. Veritabanı ve kullanıcı dosyaları gibi korunması gereken içerikleri named volume içinde tutarsın. Böylece container'ı yenilesen bile veri yaşamaya devam eder.\n\nNetwork ise container'ların birbirini bulmasını ve iletişim kurmasını sağlar. Örneğin API ve veritabanı aynı Docker network'ündeyse IP ezberlemek yerine servis adı üzerinden haberleşebilir. Dışarıdan erişim gerektiğinde ilgili portu ayrıca yayınlarsın.\n\nKısaca: image paket, container çalışan süreç, volume kalıcı veri alanı, network iletişim yoludur. Bu ayrımı oturttuğunda Docker Compose dosyaları çok daha anlaşılır hale gelir.\n\nEn çok hangi kavramı karıştırıyordun?"
+}

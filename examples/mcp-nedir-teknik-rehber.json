@@ -1,0 +1,86 @@
+{
+  "slug": "mcp-nedir-teknik-rehber",
+  "topic": "MCP Nedir? Context7, GitHub, Filesystem, Playwright ve Supabase MCP",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Model Context Protocol",
+    "title": "Yapay zekâ araçlara nasıl bağlanıyor?",
+    "highlight": "MCP nedir?",
+    "subtitle": "Tek bir standartla dokümana, koda, dosyalara, tarayıcıya ve veritabanına erişim.",
+    "accentIcon": "spark"
+  },
+  "slides": [
+    {
+      "layout": "diagram",
+      "kicker": "Temel mimari",
+      "title": "MCP, model ile sistemler arasında ortak dil kurar",
+      "body": "Host bağlantıyı yönetir; MCP client bir sunucuyla oturum kurar; server izin verilen yetenekleri standart biçimde sunar.",
+      "items": [
+        { "title": "Host", "body": "Codex, IDE veya masaüstü uygulaması" },
+        { "title": "MCP Client", "body": "Sunucuyla bağlantıyı ve oturumu yürütür" },
+        { "title": "MCP Server", "body": "Tools, resources ve prompts sunar" },
+        { "title": "Dış sistem", "body": "GitHub, dosyalar, tarayıcı veya veritabanı" }
+      ]
+    },
+    {
+      "layout": "photo",
+      "kicker": "Context7 MCP",
+      "title": "Güncel dokümantasyonu çalışma anına getirir",
+      "body": "Context7, kütüphanelerin güncel ve sürüme uygun dokümantasyonunu ve kod örneklerini asistana sağlar. Modelin eğitim verisindeki eski API'leri tahmin etmesi yerine, kullandığın teknoloji için ilgili kaynağı sorgulamasına yardım eder.",
+      "assetPath": "assets/mcp/context7.png"
+    },
+    {
+      "layout": "photo",
+      "kicker": "GitHub MCP Server",
+      "title": "Repository'den iş akışına kadar GitHub'a bağlanır",
+      "body": "GitHub'ın resmî MCP sunucusu; kod ve commit arama, issue ve pull request yönetimi, Actions sonuçlarını inceleme ve güvenlik bulgularını okuma gibi yetenekler sunar. Yapabilecekleri, bağlanan hesabın izinleri ve açtığın tool setleriyle sınırlıdır.",
+      "assetPath": "assets/mcp/github-mcp-server.png"
+    },
+    {
+      "layout": "photo",
+      "kicker": "Filesystem MCP",
+      "title": "Asistana yalnızca seçtiğin klasörleri açar",
+      "body": "Filesystem MCP; izin verilen köklerde dosya okuma, yazma, arama, taşıma ve dizin yönetimi yapabilir. En kritik nokta kapsamdır: bütün diski vermek yerine yalnızca çalışılan proje klasörünü, mümkünse salt okunur biçimde paylaş.",
+      "assetPath": "assets/mcp/filesystem-mcp.png"
+    },
+    {
+      "layout": "photo",
+      "kicker": "Playwright MCP",
+      "title": "Yapay zekâya tarayıcıyla etkileşim yeteneği verir",
+      "body": "Microsoft'un Playwright MCP sunucusu, web sayfalarını yapılandırılmış erişilebilirlik verisi üzerinden okumaya ve buton, form, sekme gibi öğelerle etkileşmeye yarar. Keşif, form doldurma, hata ayıklama ve uzun yaşayan tarayıcı akışlarında kullanışlıdır.",
+      "assetPath": "assets/mcp/playwright-mcp.png",
+      "assetFit": "contain"
+    },
+    {
+      "layout": "photo",
+      "kicker": "Supabase MCP",
+      "title": "Proje bağlamını doğrudan Supabase'den alır",
+      "body": "Supabase MCP; tabloları ve yapılandırmayı inceleme, SQL sorgulama, doküman arama, log ve advisor sonuçlarını okuma gibi araçlar sunar. Bağlantıyı tek projeye project_ref ile sınırla ve başlangıçta read_only=true kullan.",
+      "assetPath": "assets/mcp/supabase-mcp.png",
+      "assetFit": "contain"
+    },
+    {
+      "layout": "cards",
+      "kicker": "Güvenli kullanım",
+      "title": "MCP kurarken yetkiyi değil, ihtiyacı düşün",
+      "body": "Bir MCP server eklemek, modele yeni bir etki alanı açmaktır.",
+      "items": [
+        { "title": "Kaynağı doğrula", "body": "Resmî veya güvenilir sunucuyu ve paketi kullan.", "value": "01", "accent": true },
+        { "title": "Kapsamı daralt", "body": "Tek repo, tek proje veya izinli klasörlerle sınırla.", "value": "02" },
+        { "title": "Read-only başla", "body": "Yazma yetkisini yalnızca gerçekten gerekince aç.", "value": "03" },
+        { "title": "İşlemi onayla", "body": "Silme, deploy ve migration gibi etkili adımları gözden geçir.", "value": "04" }
+      ]
+    }
+  ],
+  "cta": {
+    "eyebrow": "Sıra sende",
+    "title": "İlk olarak hangi MCP sunucusunu denersin?",
+    "body": "Kullanmak istediğin aracı yorumlarda paylaş. Sonraki içerikte kurulumunu adım adım yapalım.",
+    "buttonLabel": "Yorumlarda paylaş"
+  },
+  "caption": "MCP'yi en basit haliyle yapay zekâ uygulamaları ile dış sistemler arasında ortak bir bağlantı standardı olarak düşünebilirsin. Her servis için farklı ve kapalı bir entegrasyon yazmak yerine araçlar, kaynaklar ve hazır prompt'lar standart bir protokol üzerinden sunulabiliyor.\n\nBu yapı modelin kendisine sınırsız erişim verildiği anlamına gelmiyor. Host bağlantıları yönetiyor, MCP client ilgili sunucuyla konuşuyor, server ise yalnızca tanımlı yetenekleri açıyor. Gerçek sınırı kurduğun sunucu, verdiğin kimlik bilgileri ve onay politikası belirliyor.\n\nContext7 güncel kütüphane dokümantasyonunu çalışma anına getiriyor. GitHub MCP kod, issue, pull request ve Actions akışlarıyla çalışabiliyor. Filesystem MCP izin verdiğin klasörlerde dosya işlemleri yapıyor. Playwright MCP tarayıcıyı yapılandırılmış sayfa verisi üzerinden kullanıyor. Supabase MCP ise proje yapısı, SQL, loglar ve geliştirme araçlarıyla bağlantı kuruyor.\n\nMCP kullanırken en önemli konu araç sayısı değil, yetki tasarımı. Resmî kaynağı doğrula, erişimi tek proje veya klasörle sınırla, mümkünse salt okunur başla ve etkili işlemlerde insan onayını koru.\n\nSen ilk olarak hangi MCP sunucusunu denemek isterdin?"
+}

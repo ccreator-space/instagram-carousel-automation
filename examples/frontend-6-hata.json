@@ -1,0 +1,97 @@
+{
+  "slug": "frontend-yapmaman-gereken-6-islem",
+  "topic": "Frontend'de Yapmaman Gereken 6 İşlem",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Frontend kontrol listesi",
+    "title": "Frontend geliştirirken",
+    "highlight": "bu 6 hatayı yapma",
+    "subtitle": "Çalışan bir arayüz yetmez; güvenli, erişilebilir ve hızlı olmalı.",
+    "accentIcon": "check"
+  },
+  "slides": [
+    {
+      "layout": "comparison",
+      "kicker": "Hata 01",
+      "title": "Gizli anahtarları frontend'e koyma",
+      "body": "Tarayıcıya gönderilen her değer kullanıcı tarafından görülebilir.",
+      "items": [
+        {
+          "title": "Bundle içine secret yazmak",
+          "body": "VITE_ ve NEXT_PUBLIC_ değişkenleri dahil istemciye giden değerler gizli değildir.",
+          "value": "YAPMA"
+        },
+        {
+          "title": "Hassas işlemi backend'e taşımak",
+          "body": "Kısa ömürlü ve yalnızca gereken yetkilere sahip anahtarlar üret.",
+          "value": "BUNU YAP",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "kicker": "Hata 02",
+      "title": "Her şeyi div ve span ile kurma",
+      "body": "Doğru eleman erişilebilirlik davranışını hazır getirir.",
+      "items": [
+        { "title": "button", "body": "Tıklanabilir eylemler ve klavye desteği", "value": "01", "accent": true },
+        { "title": "nav", "body": "Ana gezinme bağlantılarının anlamlı grubu", "value": "02" },
+        { "title": "label", "body": "Form alanının erişilebilir adı", "value": "03" },
+        { "title": "main", "body": "Sayfanın benzersiz ana içeriği", "value": "04" }
+      ]
+    },
+    {
+      "layout": "comparison",
+      "kicker": "Hata 03",
+      "title": "Yalnızca tarayıcı doğrulamasına güvenme",
+      "body": "İstemci deneyimi iyileştirir; güvenlik sınırını sunucu kurar.",
+      "items": [
+        { "title": "Frontend kontrolü", "body": "Anlık geri bildirim verir ama istek arayüz atlanarak gönderilebilir.", "value": "UX" },
+        { "title": "Backend kontrolü", "body": "Veri biçimini, yetkiyi ve iş kurallarını her istekte yeniden doğrular.", "value": "GÜVENLİK", "accent": true }
+      ]
+    },
+    {
+      "layout": "steps",
+      "kicker": "Hata 04",
+      "title": "Loading, hata ve boş durumları unutma",
+      "body": "Her veri isteğinin dört görünür hali olmalı.",
+      "items": [
+        { "title": "Yükleniyor", "body": "Beklentiyi açıkça göster; tekrar gönderimi engelle.", "value": "01", "accent": true },
+        { "title": "Başarılı", "body": "Sonucun tamamlandığını anlaşılır biçimde bildir.", "value": "02" },
+        { "title": "Boş sonuç", "body": "Boş ekran yerine sonraki adımı anlat.", "value": "03" },
+        { "title": "Hata", "body": "Sorunu ve mümkünse yeniden deneme yolunu göster.", "value": "04" }
+      ]
+    },
+    {
+      "layout": "photo",
+      "kicker": "Hata 05",
+      "title": "Mobil görünümü en sona bırakma",
+      "body": "Responsive tasarımı masaüstü bittikten sonra yapılan bir düzeltme gibi görme. Dar ekrandan başlayarak akışkan ölçüler, okunabilir metin ve rahat dokunma alanları oluştur. Sadece tarayıcıyı küçültme; gerçek telefonda klavye, yatay kayma ve yavaş bağlantı senaryolarını test et.",
+      "pexelsQuery": "responsive website smartphone laptop design"
+    },
+    {
+      "layout": "cards",
+      "kicker": "Hata 06",
+      "title": "Ölçmeden bağımlılık ve görsel ekleme",
+      "body": "Önce darboğazı ölç, sonra doğru noktayı iyileştir.",
+      "items": [
+        { "title": "Bundle", "body": "Kullanılmayan kodu ve ağır paketleri bul.", "value": "ÖLÇ", "accent": true },
+        { "title": "Görseller", "body": "Doğru ölçü, format ve sıkıştırma kullan.", "value": "KÜÇÜLT" },
+        { "title": "Yükleme", "body": "Ağır bölümleri ihtiyaç anında getir.", "value": "BÖL" },
+        { "title": "Gerçek kullanıcı", "body": "Laboratuvar kadar saha metriklerini de izle.", "value": "İZLE" }
+      ]
+    }
+  ],
+  "cta": {
+    "eyebrow": "Kontrol zamanı",
+    "title": "Bu altı hatadan hangisini daha önce yaptın?",
+    "body": "En çok zorlandığın maddeyi yorumlarda paylaş. Sonraki içerikte birlikte derinleşelim.",
+    "buttonLabel": "Yorumlarda paylaş"
+  },
+  "caption": "Frontend geliştirmek yalnızca ekranda çalışan bir tasarım çıkarmak değil. Kullanıcının verisini korumak, klavyeyle gezilebilen bir yapı kurmak, ağ sorunlarını yönetmek ve farklı cihazlarda tutarlı bir deneyim sunmak da işin parçası.\n\nEn kritik hata, gizli anahtarları tarayıcıya göndermek. Frontend paketine giren her değer incelenebilir. Hassas işlemler backend'de kalmalı; istemci yalnızca ihtiyacı kadar yetki almalı.\n\nSemantik HTML ve sunucu tarafı doğrulama da sonradan eklenecek detaylar değil. Doğru HTML elemanları erişilebilirliği güçlendirir. Frontend doğrulaması deneyimi iyileştirirken asıl güvenlik ve yetki kontrolü sunucuda yapılır.\n\nBir de mutlu senaryoya fazla güvenmemek gerekiyor. Yavaş bağlantı, boş veri, başarısız istek, küçük ekran ve büyük görseller gerçek kullanıcıların karşılaşacağı durumlar. Bunları tasarımın başında düşünmek sonradan yama yapmaktan çok daha kolay.\n\nBu altı maddeden hangisi sana en tanıdık geliyor?"
+}

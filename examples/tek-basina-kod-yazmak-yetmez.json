@@ -1,0 +1,95 @@
+{
+  "slug": "tek-basina-kod-yazmak-yetmez",
+  "topic": "Odanda Tek Başına Kod Yazarak Sektörde Tutunamazsın",
+  "brand": {
+    "username": "poyraz_avsever",
+    "displayName": "Poyraz Avsever",
+    "red": "#C9252D"
+  },
+  "cover": {
+    "eyebrow": "Yazılım kariyeri",
+    "title": "Odanda tek başına kod yazarak",
+    "highlight": "sektörde tutunamazsın",
+    "subtitle": "İyi kod önemlidir; fakat kalıcı olmak birlikte üretmeyi öğrenmekten geçer.",
+    "accentIcon": "bulb"
+  },
+  "slides": [
+    {
+      "layout": "statement",
+      "kicker": "Gerçek dünya",
+      "title": "Kod yazmak giriş biletidir",
+      "highlight": "Tek başına yeterli değildir.",
+      "body": "Sektörde problemleri yalnız çözmezsin. Gereksinimi anlaman, kararını anlatman, başkasının kodunu okuman ve ortaya çıkan ürünün sorumluluğunu paylaşman gerekir."
+    },
+    {
+      "layout": "comparison",
+      "kicker": "En yaygın yanılgı",
+      "title": "Benim kodum çalışıyor demek, iş bitti demek değildir",
+      "body": "Bir özellik yalnızca geliştiricinin bilgisayarında değil, ekip ve kullanıcı için çalışmalıdır.",
+      "items": [
+        {
+          "title": "Benim bilgisayarımda çalışıyor",
+          "body": "Kurulum belirsiz, test eksik, hata senaryoları görünmez ve bilgisi tek kişide.",
+          "value": "TEK KİŞİ"
+        },
+        {
+          "title": "Ekipçe yayınlanabilir",
+          "body": "Kod okunabilir, testli, dokümante, gözden geçirilmiş ve üretimde izlenebilir.",
+          "value": "ÜRÜN",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "kicker": "Birlikte üretmek",
+      "title": "Ekip çalışması kodunun kalitesini görünür kılar",
+      "body": "İnsanlarla çalışmak, teknik seviyeni düşürmez; onu sınar ve büyütür.",
+      "items": [
+        { "title": "Code review", "body": "Kör noktalarını gösterir, ortak kalite standardı kurar.", "value": "01", "accent": true },
+        { "title": "İletişim", "body": "Teknik kararı anlaşılır gerekçe ve sonuçla anlatırsın.", "value": "02" },
+        { "title": "Dokümantasyon", "body": "Bilginin yalnızca senin zihninde kalmasını engellersin.", "value": "03" },
+        { "title": "Geri bildirim", "body": "Yanlış varsayımı aylar sonra değil, erken fark edersin.", "value": "04" }
+      ]
+    },
+    {
+      "layout": "steps",
+      "kicker": "Sağlıklı akış",
+      "title": "Profesyonel üretim bir döngüdür",
+      "body": "Değer yalnızca commit sayısından değil, problemin birlikte çözülmesinden doğar.",
+      "items": [
+        { "title": "Problemi birlikte tanımla", "body": "Kullanıcı ihtiyacını ve başarı ölçütünü netleştir.", "value": "01", "accent": true },
+        { "title": "Küçük bir değişiklik üret", "body": "İncelenebilir kapsamda kod ve test hazırla.", "value": "02" },
+        { "title": "Pull request aç", "body": "Kararlarını ve doğrulama adımlarını anlat.", "value": "03" },
+        { "title": "Geri bildirimi işle", "body": "Savunmaya geçmeden gerekçeyi değerlendir.", "value": "04" },
+        { "title": "Yayınla ve gözlemle", "body": "Üretim sonucunu takip edip öğrenimi ekibe taşı.", "value": "05" }
+      ]
+    },
+    {
+      "layout": "photo",
+      "kicker": "Birlikte düşünmek",
+      "title": "En iyi fikir çoğu zaman konuşurken netleşir",
+      "body": "Pair programming, tasarım görüşmesi veya kısa bir teknik tartışma; çözümün yalnızca nasıl yazılacağını değil, neden gerekli olduğunu da ortaya çıkarır. Yardım istemek yetersizlik değil, daha hızlı öğrenme ve risk azaltma yöntemidir.",
+      "pexelsQuery": "two software developers coding together laptop office"
+    },
+    {
+      "layout": "cards",
+      "kicker": "Bugün başlayabilirsin",
+      "title": "Çevrende ekip yoksa iş birliğini kendin oluştur",
+      "body": "Birlikte üretmek için önce işe girmen gerekmiyor.",
+      "items": [
+        { "title": "Açık kaynak", "body": "Küçük bir issue seç, çözümü tartış ve pull request aç.", "value": "01", "accent": true },
+        { "title": "Topluluk", "body": "Ürettiğini paylaş, soru sor ve başkasının sorununa katkı ver.", "value": "02" },
+        { "title": "Kod inceleme", "body": "Bir arkadaşınla haftalık karşılıklı review rutini kur.", "value": "03" },
+        { "title": "Yazılı anlatım", "body": "Kararlarını README, issue ve kısa teknik notlarla açıkla.", "value": "04" }
+      ]
+    }
+  ],
+  "cta": {
+    "eyebrow": "Kendine sor",
+    "title": "Son bir ayda kiminle birlikte ürettin?",
+    "body": "Yalnızca ne kodladığını değil, kimden ne öğrendiğini de yorumlarda paylaş.",
+    "buttonLabel": "Deneyimini paylaş"
+  },
+  "caption": "Tek başına çalışmak kötü bir şey değil. Odaklanmayı, sabretmeyi ve bir problemi kendi başına çözmeyi öğretir. Fakat yazılım sektöründe kalıcı olmayı yalnızca daha fazla kod yazmak sağlamıyor.\n\nGerçek projelerde gereksinimler eksik gelir, öncelikler değişir ve yazdığın kodu senden başka insanlar da taşımak zorunda kalır. Bu yüzden iyi bir geliştirici yalnızca çalışan kod üretmez; kararını anlatır, geri bildirim alır, başkasının kodunu okur ve ürünün sonucunu takip eder.\n\nBenim bilgisayarımda çalışıyor cümlesi tam olarak burada yetersiz kalıyor. Kurulumu bilinmeyen, test edilmeyen, gözden geçirilmeyen ve üretimde izlenemeyen kod henüz tamamlanmış bir ürün değildir. Ekip için okunabilir ve sürdürülebilir hale geldiğinde gerçek değer üretmeye başlar.\n\nÇevrende bir ekip yoksa da iş birliği pratiği yapabilirsin. Açık kaynak bir projeye küçük katkı ver, bir arkadaşınla karşılıklı kod inceleme rutini kur, topluluklarda öğrendiğini paylaş veya aldığın teknik kararı kısa bir README ile anlat.\n\nSektörde tutunmak her şeyi bilmek değil; bilmediğin yerde iletişim kurabilmek, birlikte karar verebilmek ve ortak üretimin sorumluluğunu taşıyabilmektir.\n\nSen son bir ayda kiminle birlikte ürettin ve ondan ne öğrendin?"
+}
